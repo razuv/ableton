@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="description" content="Интерактивный самоучитель Ableton Live и Arturia MiniLab 3: от первого MIDI-сигнала до готового трека в жанре melodic house." />
+    <title>ONE TRACK — Ableton × MiniLab 3</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="В начало"><span class="brand-mark">///</span> ONE TRACK</a>
+        <div class="transport" aria-label="Параметры проекта">
+          <button class="transport-play" id="demoPlay" aria-label="Запустить метроном">▶</button>
+          <span><b>122.00</b> BPM</span><i></i><span>4 / 4</span><i></i><span>A MIN</span>
+        </div>
+        <div class="top-actions">
+          <span class="midi-status" id="midiStatus"><i></i> MIDI: НЕ ПОДКЛЮЧЕНА</span>
+          <button class="icon-button" id="themePulse" aria-label="Подсветить интерфейс">✦</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="course-meta">
+            <span class="eyebrow">ПРАКТИЧЕСКИЙ КУРС · 8 ГЛАВ</span>
+            <h1>С нуля до<br><em>первого трека</em></h1>
+            <p>Ableton Live + Arturia MiniLab 3</p>
+          </div>
+          <div class="progress-block">
+            <div class="progress-copy"><span>ПРОГРЕСС</span><b id="progressText">0 / 8</b></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </div>
+          <nav class="module-list" id="moduleList" aria-label="Главы курса"></nav>
+          <div class="sidebar-foot">
+            <span>ФИНАЛ</span>
+            <strong>MELODIC HOUSE</strong>
+            <small>3:40 · 122 BPM · A MINOR</small>
+          </div>
+        </aside>
+
+        <section class="lesson-stage">
+          <div class="lesson-toolbar">
+            <div><span id="chapterLabel">ГЛАВА 01</span><b id="lessonTime">35 МИН</b></div>
+            <div class="lesson-controls">
+              <button id="prevLesson" aria-label="Предыдущая глава">←</button>
+              <span id="lessonCount">01 / 08</span>
+              <button id="nextLesson" aria-label="Следующая глава">→</button>
+            </div>
+          </div>
+          <article class="lesson-scroll" id="lessonContent"></article>
+          <div class="lesson-footer">
+            <p id="lessonGoal">ЦЕЛЬ: ПОЛУЧИТЬ MIDI-СИГНАЛ</p>
+            <button class="complete-button" id="completeLesson"><span>○</span> ОТМЕТИТЬ ПРОЙДЕННЫМ</button>
+          </div>
+        </section>
+
+        <aside class="lab-panel">
+          <div class="panel-heading"><span>LAB</span><div><h2>MIDI / РИТМ-ЛАБ</h2><small>ПРОВЕРЬ ИДЕЮ ДО ABLETON</small></div></div>
+
+          <section class="midi-monitor">
+            <div class="section-title"><span>ВХОД MIDI</span><b id="lastNote">—</b></div>
+            <div class="mini-keyboard" id="miniKeyboard" aria-label="Виртуальная MIDI-клавиатура"></div>
+            <p>Подключи MiniLab 3 или сыграй клавишами <kbd>A</kbd>—<kbd>K</kbd>.</p>
+          </section>
+
+          <section class="sequencer-section">
+            <div class="section-title"><span>ПАТТЕРН · 1 ТАКТ</span><b id="stepReadout">STOP</b></div>
+            <div class="sequencer" id="sequencer"></div>
+            <div class="seq-controls">
+              <button class="primary-small" id="seqPlay">▶ PLAY</button>
+              <button id="seqClear">CLEAR</button>
+              <button id="seqPreset">HOUSE</button>
+            </div>
+          </section>
+
+          <section class="checklist-card">
+            <div class="section-title"><span>ПЕРЕД СТАРТОМ</span><b>SETUP</b></div>
+            <label><input type="checkbox" data-setup="live"><span></span>Ableton Live 11/12 установлен</label>
+            <label><input type="checkbox" data-setup="mini"><span></span>MiniLab 3 подключена по USB</label>
+            <label><input type="checkbox" data-setup="head"><span></span>Наушники или мониторы готовы</label>
+          </section>
+
+          <section class="project-card">
+            <span class="eyebrow">ТВОЙ ФИНАЛЬНЫЙ СЕТ</span>
+            <div class="arrangement-mini">
+              <i style="--w:16%;--c:#b8ff34"></i><i style="--w:20%;--c:#ff7a59"></i><i style="--w:28%;--c:#64b5ff"></i><i style="--w:20%;--c:#c291ff"></i><i style="--w:16%;--c:#ffd66b"></i>
+            </div>
+            <p>Intro 16 · Groove 16 · Drop 32<br>Break 16 · Final 32 · Outro 16</p>
+            <button id="downloadPlan">↓ СКАЧАТЬ ПЛАН ТРЕКА</button>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
